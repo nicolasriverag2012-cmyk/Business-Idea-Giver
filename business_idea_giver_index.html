@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Business Idea Giver | Ideen finden & Probleme lösen</title>
+  <meta name="description" content="Business Idea Giver – Schicke dein Problem ein und erhalte Geschäftsideen. Like Ideen, filtere Kategorien und entferne eigene Ideen für 1€.">
+  <meta name="keywords" content="Business Idea Giver, Geschäftsideen, Ideen Plattform, Startup Ideen, Problem lösen">
+  <meta name="author" content="Business Idea Giver">
+  <link rel="canonical" href="https://www.dein-domainname.tld/" />
+  <meta property="og:title" content="Business Idea Giver" />
+  <meta property="og:description" content="Die Plattform, auf der Probleme zu Geschäftsideen werden." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.dein-domainname.tld/" />
+  <meta property="og:image" content="https://www.dein-domainname.tld/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- JSON-LD Schema.org for better SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Business Idea Giver",
+    "url": "https://www.dein-domainname.tld/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://www.dein-domainname.tld/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .heart { transition: transform 0.15s ease; }
+    .heart:active { transform: scale(0.9); }
+    .fade-out { animation: fadeOut 0.6s forwards; }
+    @keyframes fadeOut { to { opacity: 0; transform: scale(0.98); } }
+    .chip { @apply inline-flex items-center px-3 py-1 rounded-full text-sm border; }
+    .linklike { color: #2563eb; cursor: pointer; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Header / Hero -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-4">
+      <a href="#home" class="text-2xl font-extrabold tracking-tight">Business Idea Giver</a>
+      <nav class="ml-auto hidden md:flex items-center gap-6 text-sm">
+        <a href="#ideen" class="hover:text-blue-600">Ideen</a>
+        <a href="#einsenden" class="hover:text-blue-600">Nachricht schicken</a>
+        <a href="#faq" class="hover:text-blue-600">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="max-w-6xl mx-auto px-4 py-10">
+    <!-- Suchfeld -->
+    <section class="mb-10">
+      <h1 class="text-4xl sm:text-5xl font-black mb-4">Business Idea Giver</h1>
+      <p class="text-lg text-gray-600 mb-6">Suche nach Ideen, like was dir wichtig ist, oder schicke uns dein Problem – wir machen daraus eine Geschäftsidee.</p>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <input id="searchInput" type="search" placeholder="Nach Ideen suchen… (Tipp: versuche \"Ninja23!\")" class="w-full rounded-2xl border px-4 py-3 pr-11 outline-none focus:ring-2 focus:ring-blue-500" />
+          <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        </div>
+        <button id="searchBtn" class="rounded-2xl bg-blue-600 text-white px-6 py-3 font-semibold hover:bg-blue-700">Suchen</button>
+      </div>
+
+      <!-- Ninja23 Easter Egg Layer -->
+      <div id="easterEgg" class="hidden mt-6 p-4 border rounded-2xl bg-white">
+        <p class="font-semibold mb-4">Spezialfrage: Messi oder Ronaldo?</p>
+        <div class="flex gap-3">
+          <button class="px-4 py-2 rounded-xl border hover:bg-gray-50" data-choice="Messi">Messi</button>
+          <button class="px-4 py-2 rounded-xl border hover:bg-gray-50" data-choice="Ronaldo">Ronaldo</button>
+        </div>
+        <p id="easterMsg" class="text-sm text-gray-600 mt-3"></p>
+      </div>
+    </section>
+
+    <!-- Filterleiste -->
+    <section class="mb-4 flex flex-wrap items-center gap-3">
+      <label class="text-sm text-gray-600">Kategorie:</label>
+      <select id="categoryFilter" class="rounded-xl border px-3 py-2">
+        <option value="alle">Alle</option>
+      </select>
+      <span class="ml-auto text-sm text-gray-500">Tippe auf eine Idee, um sie für <strong>1€</strong> entfernen zu lassen.</span>
+    </section>
+
+    <!-- Ideenliste -->
+    <section id="ideen" class="grid gap-4">
+      <!-- Dynamisch gefüllt -->
+    </section>
+
+    <section id="motivationsBlock" class="mt-10"></section>
+
+    <!-- Nachricht / Problem einsenden -->
+    <section id="einsenden" class="mt-16 bg-white border rounded-2xl p-6">
+      <h2 class="text-2xl font-bold mb-2">Nachricht schicken</h2>
+      <p class="text-gray-600 mb-6">Ganz einfach: Name und dein Problem (was gelöst werden soll). Optional: Geschlecht & Land. Deine Einsendung kommt zuerst zur Prüfung und wird erst danach veröffentlicht.</p>
+
+      <form id="submitForm" class="grid sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-1">
+          <label class="block text-sm mb-1">Name *</label>
+          <input name="name" required class="w-full rounded-xl border px-3 py-2" placeholder="Dein Name" />
+        </div>
+        <div class="sm:col-span-1">
+          <label class="block text-sm mb-1">Land (optional)</label>
+          <input name="land" class="w-full rounded-xl border px-3 py-2" placeholder="z.B. Deutschland" />
+        </div>
+        <div class="sm:col-span-1">
+          <label class="block text-sm mb-1">Geschlecht (optional)</label>
+          <select name="geschlecht" class="w-full rounded-xl border px-3 py-2">
+            <option value="">Nicht angeben</option>
+            <option>Frau</option>
+            <option>Mann</option>
+            <option>Divers</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-sm mb-1">Dein Problem *</label>
+          <textarea name="problem" rows="3" required class="w-full rounded-xl border px-3 py-2" placeholder="Beschreibe das Problem in 1–2 Sätzen"></textarea>
+        </div>
+        <div class="sm:col-span-2 flex items-center justify-between gap-3">
+          <div class="text-xs text-gray-500">Mit dem Absenden stimmst du der Veröffentlichung deiner Idee nach Freigabe zu.</div>
+          <button class="rounded-2xl bg-blue-600 text-white px-6 py-3 font-semibold hover:bg-blue-700">Absenden</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mt-16">
+      <h2 class="text-2xl font-bold mb-4">FAQ</h2>
+      <details class="bg-white border rounded-xl p-4 mb-3">
+        <summary class="font-medium cursor-pointer">Wie funktioniert das Entfernen für 1€?</summary>
+        <p class="mt-2 text-gray-600">Klicke auf eine Idee → „Für 1€ entfernen“. Nach dem Zahlungsablauf (Demo) siehst du, wie die Idee verschwindet. Hintergrund: Andere sehen dein Problem als Business-Chance und wollen dir nicht zuvorkommen.</p>
+      </details>
+      <details class="bg-white border rounded-xl p-4 mb-3">
+        <summary class="font-medium cursor-pointer">Wie werden Ideen veröffentlicht?</summary>
+        <p class="mt-2 text-gray-600">Alle Einsendungen landen zuerst in einem Prüfbereich. Dort entscheidest <em>du</em>: „Diese Idee kommt auf die Website, diese nicht.“</p>
+      </details>
+      <details class="bg-white border rounded-xl p-4">
+        <summary class="font-medium cursor-pointer">Sind echte Zahlungen integriert?</summary>
+        <p class="mt-2 text-gray-600">In dieser Demo ist der Zahlvorgang simuliert. Für Live-Zahlungen (z. B. Stripe) kannst du später eine Schnittstelle hinzufügen.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-sm text-gray-600">
+      © <span id="year"></span> Business Idea Giver · <span class="linklike" id="toAdmin">Admin</span>
+    </div>
+  </footer>
+
+  <!-- Modal: Idee Details & Entfernen -->
+  <div id="ideaModal" class="fixed inset-0 hidden items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl p-5 shadow-xl">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <h3 id="modalTitle" class="text-xl font-bold"></h3>
+        <button id="modalClose" class="text-gray-500 hover:text-gray-800" aria-label="Schließen">✕</button>
+      </div>
+      <p id="modalDesc" class="text-gray-700 mb-4"></p>
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="chip border-blue-200">Kategorie: <span id="modalCat" class="ml-1 font-medium"></span></span>
+        </div>
+        <button id="buyBtn" class="rounded-xl bg-emerald-600 text-white px-4 py-2 font-semibold hover:bg-emerald-700">Für 1€ entfernen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Ansicht (geheim) -->
+  <div id="adminPanel" class="fixed inset-0 hidden overflow-y-auto bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-6">
+      <div class="flex items-center gap-3 mb-6">
+        <button id="adminBack" class="rounded-xl border px-3 py-2">← Zurück</button>
+        <h2 class="text-2xl font-bold">Admin – Eingereichte Probleme prüfen</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <section>
+          <h3 class="font-semibold mb-2">Eingang (wartet auf Freigabe)</h3>
+          <div id="pendingList" class="grid gap-3"></div>
+        </section>
+
+        <section>
+          <h3 class="font-semibold mb-2">Veröffentlicht</h3>
+          <div id="publishedList" class="grid gap-3"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Data Layer (LocalStorage) ---
+    const LS_KEYS = {
+      IDEAS: 'big_ideas',
+      PENDING: 'big_pending',
+      LIKES: 'big_likes'
+    };
+
+    const DEFAULT_CATEGORIES = [
+      'Technologie', 'Gesundheit', 'Bildung', 'Umwelt', 'Finanzen', 'Mobilität', 'Lifestyle', 'E-Commerce'
+    ];
+
+    const QUOTES = [
+      'Ein parkendes Auto gewinnt nie ein Rennen. Legelos ihn zu bewegen.',
+      'Der beste Moment zu starten war gestern. Der zweitbeste ist jetzt.',
+      'Große Ideen beginnen klein – handle heute.',
+      'Wer will, findet Wege. Wer nicht will, findet Gründe.',
+      'Erfolg ist die Summe kleiner Schritte, die du täglich gehst.'
+    ];
+
+    const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+
+    function load(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+    }
+    function save(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function ensureSeed() {
+      const ideas = load(LS_KEYS.IDEAS, []);
+      if (ideas.length === 0) {
+        const seed = [
+          { id: uid(), title: 'App zur Nachbarschaftshilfe', desc: 'Plattform, die Nachbarn für kleine Aufgaben verbindet.', cat: 'Lifestyle', likes: 3 },
+          { id: uid(), title: 'Pfand-Scanner', desc: 'Automatischer Pfandrückgabe-Scanner in Supermärkten.', cat: 'Umwelt', likes: 5 },
+          { id: uid(), title: 'Lern-Coach KI', desc: 'Persönliche Lernpläne mit KI für Schüler.', cat: 'Bildung', likes: 8 },
+          { id: uid(), title: 'CO₂-Tracking für Unternehmen', desc: 'Einfaches Dashboard zur Emissionsmessung.', cat: 'Umwelt', likes: 2 },
+          { id: uid(), title: 'Healthy Desk', desc: 'Schreibtischaufsatz mit Haltungserinnerung.', cat: 'Gesundheit', likes: 6 },
+          { id: uid(), title: 'Budget Buddy', desc: 'Micro-Spar-App für Alltagskäufe.', cat: 'Finanzen', likes: 4 },
+          { id: uid(), title: 'City Micro-Shuttle', desc: 'On-Demand E-Shuttles für Kurzstrecken.', cat: 'Mobilität', likes: 1 },
+          { id: uid(), title: 'Second-Hand Abo', desc: 'Abo-Box für hochwertige Second-Hand-Mode.', cat: 'E-Commerce', likes: 7 },
+          { id: uid(), title: 'Smart Mülltonne', desc: 'Sensor warnt vor Überfüllung in Wohngebieten.', cat: 'Umwelt', likes: 2 },
+          { id: uid(), title: 'Food-Saver Netzwerk', desc: 'Restaurants teilen Überschüsse mit Freiwilligen.', cat: 'Lifestyle', likes: 9 },
+          { id: uid(), title: 'Kita-Platz Finder', desc: 'Echtzeitübersicht freier Kita-Plätze.', cat: 'Bildung', likes: 3 }
+        ];
+        save(LS_KEYS.IDEAS, seed);
+      }
+      const pending = load(LS_KEYS.PENDING, []);
+      if (pending.length === 0) {
+        save(LS_KEYS.PENDING, []);
+      }
+      // categories select
+      const sel = document.getElementById('categoryFilter');
+      DEFAULT_CATEGORIES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c; sel.appendChild(opt);
+      });
+    }
+
+    // --- Render Ideas ---
+    function renderIdeas(filterText = '', category = 'alle') {
+      const container = document.getElementById('ideen');
+      container.innerHTML = '';
+      const all = load(LS_KEYS.IDEAS, []);
+      let list = all.filter(i => i.title.toLowerCase().includes(filterText) || i.desc.toLowerCase().includes(filterText));
+      if (category !== 'alle') list = list.filter(i => i.cat === category);
+
+      list.forEach((idea, idx) => {
+        // Idee Karte
+        const card = document.createElement('article');
+        card.className = 'bg-white border rounded-2xl p-4 shadow-sm hover:shadow transition cursor-pointer';
+        card.dataset.id = idea.id;
+
+        const top = document.createElement('div');
+        top.className = 'flex items-start justify-between gap-3';
+
+        const title = document.createElement('h3');
+        title.textContent = idea.title;
+        title.className = 'font-semibold';
+
+        const likeBtn = document.createElement('button');
+        likeBtn.className = 'heart flex items-center gap-1 text-gray-600 hover:text-red-600';
+        likeBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.1 21.35 10 19.28C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.54 0 3.04.99 3.57 2.36h.87C11.46 4.99 12.96 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8 10.78l-1.1 1.07z"></path></svg>
+          <span>${idea.likes}</span>`;
+        likeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          idea.likes += 1; likeBtn.classList.add('scale-110');
+          setTimeout(() => likeBtn.classList.remove('scale-110'), 150);
+          save(LS_KEYS.IDEAS, all); renderIdeas(filterText, category);
+        });
+
+        top.appendChild(title); top.appendChild(likeBtn);
+
+        const desc = document.createElement('p');
+        desc.className = 'text-gray-600 mt-1';
+        desc.textContent = idea.desc;
+
+        const meta = document.createElement('div');
+        meta.className = 'mt-3';
+        meta.innerHTML = `<span class="chip">${idea.cat}</span>`;
+
+        card.appendChild(top); card.appendChild(desc); card.appendChild(meta);
+        card.addEventListener('click', () => openIdeaModal(idea));
+        container.appendChild(card);
+
+        // Motivationsspruch nach jedem 10. Eintrag
+        if ((idx + 1) % 10 === 0) {
+          const quote = document.createElement('div');
+          quote.className = 'text-center text-sm text-gray-700 italic py-4';
+          quote.textContent = QUOTES[(idx/10 - 1) % QUOTES.length];
+          container.appendChild(quote);
+        }
+      });
+
+      document.getElementById('motivationsBlock').innerHTML = list.length === 0
+        ? '<p class="text-center text-gray-500">Keine Ideen gefunden.</p>'
+        : '';
+    }
+
+    // --- Idea Modal / Kaufen Simulation ---
+    let currentIdea = null;
+    function openIdeaModal(idea) {
+      currentIdea = idea;
+      document.getElementById('modalTitle').textContent = idea.title;
+      document.getElementById('modalDesc').textContent = idea.desc;
+      document.getElementById('modalCat').textContent = idea.cat;
+      document.getElementById('ideaModal').classList.remove('hidden');
+      document.getElementById('ideaModal').classList.add('flex');
+    }
+    function closeIdeaModal() {
+      document.getElementById('ideaModal').classList.add('hidden');
+      document.getElementById('ideaModal').classList.remove('flex');
+      currentIdea = null;
+    }
+
+    function simulatePurchaseAndRemove() {
+      if (!currentIdea) return;
+      const all = load(LS_KEYS.IDEAS, []);
+      const idx = all.findIndex(i => i.id === currentIdea.id);
+      if (idx === -1) return;
+
+      // Simulierter Checkout
+      const btn = document.getElementById('buyBtn');
+      btn.disabled = true; btn.textContent = 'Zahlung wird verarbeitet…';
+      setTimeout(() => {
+        // Animation: Karte verschwinden lassen
+        save(LS_KEYS.IDEAS, [...all.slice(0, idx), ...all.slice(idx + 1)]);
+        closeIdeaModal();
+        renderIdeas(document.getElementById('searchInput').value.trim().toLowerCase(), document.getElementById('categoryFilter').value);
+        // Hinweis
+        alert('Die Idee wurde entfernt. Danke für deinen Kauf!');
+      }, 1300);
+    }
+
+    // --- Einsenden / Pending Queue ---
+    function handleSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const entry = {
+        id: uid(),
+        name: fd.get('name').toString().trim(),
+        land: (fd.get('land') || '').toString().trim(),
+        geschlecht: (fd.get('geschlecht') || '').toString(),
+        problem: fd.get('problem').toString().trim(),
+        createdAt: Date.now()
+      };
+      if (!entry.name || !entry.problem) return;
+      const pending = load(LS_KEYS.PENDING, []);
+      pending.unshift(entry); save(LS_KEYS.PENDING, pending);
+      e.currentTarget.reset();
+      alert('Danke! Deine Nachricht ist angekommen und wartet auf Freigabe.');
+    }
+
+    // --- Admin Panel ---
+    function openAdmin() {
+      document.getElementById('adminPanel').classList.remove('hidden');
+      renderAdmin();
+    }
+    function closeAdmin() {
+      document.getElementById('adminPanel').classList.add('hidden');
+      renderIdeas();
+    }
+
+    function renderAdmin() {
+      const pending = load(LS_KEYS.PENDING, []);
+      const published = load(LS_KEYS.IDEAS, []);
+      const pendingList = document.getElementById('pendingList');
+      pendingList.innerHTML = '';
+
+      pending.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-white border rounded-xl p-4';
+        card.innerHTML = `
+          <div class="text-sm text-gray-500 mb-1">Von: ${item.name}${item.land ? ' · ' + item.land : ''}${item.geschlecht ? ' · ' + item.geschlecht : ''}</div>
+          <div class="font-semibold">${escapeHtml(item.problem).slice(0, 120)}</div>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <label>Kategorie:</label>
+            <select class="rounded-lg border px-2 py-1">
+              ${DEFAULT_CATEGORIES.map(c => `<option>${c}</option>`).join('')}
+            </select>
+            <input class="rounded-lg border px-2 py-1 flex-1" placeholder="Kurze Beschreibung (max 2 Sätze)" />
+            <button class="rounded-lg bg-emerald-600 text-white px-3 py-1">Freigeben</button>
+            <button class="rounded-lg border px-3 py-1">Ablehnen</button>
+          </div>
+        `;
+        const catSel = card.querySelector('select');
+        const descInput = card.querySelector('input');
+        const approveBtn = card.querySelectorAll('button')[0];
+        const rejectBtn = card.querySelectorAll('button')[1];
+
+        approveBtn.addEventListener('click', () => {
+          const ideas = load(LS_KEYS.IDEAS, []);
+          const idea = {
+            id: uid(),
+            title: makeTitleFromProblem(item.problem),
+            desc: descInput.value.trim() || clampDesc(item.problem),
+            cat: catSel.value,
+            likes: 0
+          };
+          ideas.unshift(idea); save(LS_KEYS.IDEAS, ideas);
+          const newPending = load(LS_KEYS.PENDING, []).filter(p => p.id !== item.id);
+          save(LS_KEYS.PENDING, newPending);
+          renderAdmin();
+        });
+        rejectBtn.addEventListener('click', () => {
+          const newPending = load(LS_KEYS.PENDING, []).filter(p => p.id !== item.id);
+          save(LS_KEYS.PENDING, newPending); renderAdmin();
+        });
+
+        pendingList.appendChild(card);
+      });
+
+      const publishedList = document.getElementById('publishedList');
+      publishedList.innerHTML = '';
+      published.forEach(i => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 bg-white border rounded-xl p-3';
+        row.innerHTML = `<div>
+            <div class="font-medium">${i.title}</div>
+            <div class="text-xs text-gray-500">${i.cat} · Likes: ${i.likes}</div>
+          </div>
+          <button class="rounded-lg border px-2 py-1">Entfernen</button>`;
+        row.querySelector('button').addEventListener('click', () => {
+          const ideas = load(LS_KEYS.IDEAS, []).filter(x => x.id !== i.id);
+          save(LS_KEYS.IDEAS, ideas); renderAdmin();
+        });
+        publishedList.appendChild(row);
+      });
+    }
+
+    // --- Helpers ---
+    function clampDesc(text) {
+      const t = text.trim().replace(/\s+/g, ' ');
+      return t.length > 160 ? t.slice(0, 157) + '…' : t;
+    }
+    function makeTitleFromProblem(text) {
+      let t = text.trim();
+      if (t.length > 70) t = t.slice(0, 67) + '…';
+      // capitalize first letter
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }
+    function escapeHtml(str) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+      return String(str).replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // --- Easter Egg Routing ---
+    function handleSearch() {
+      const val = document.getElementById('searchInput').value.trim();
+      if (!val) { renderIdeas(''); return; }
+      if (val === 'Ninja23!') {
+        const egg = document.getElementById('easterEgg');
+        egg.classList.remove('hidden');
+        document.getElementById('easterMsg').textContent = '';
+      } else {
+        document.getElementById('easterEgg').classList.add('hidden');
+        renderIdeas(val.toLowerCase(), document.getElementById('categoryFilter').value);
+      }
+    }
+
+    function initEasterEgg() {
+      const egg = document.getElementById('easterEgg');
+      egg.querySelectorAll('button[data-choice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const choice = btn.dataset.choice;
+          if (choice === 'Ronaldo') {
+            document.getElementById('easterMsg').textContent = 'Zugriff gewährt. Öffne Admin-Bereich…';
+            setTimeout(openAdmin, 500);
+          } else {
+            document.getElementById('easterMsg').textContent = 'Gute Wahl – aber kein Zugang 😉';
+          }
+        });
+      });
+    }
+
+    // --- Listeners ---
+    document.getElementById('searchBtn').addEventListener('click', handleSearch);
+    document.getElementById('searchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleSearch(); });
+    document.getElementById('categoryFilter').addEventListener('change', () => {
+      renderIdeas(document.getElementById('searchInput').value.trim().toLowerCase(), document.getElementById('categoryFilter').value);
+    });
+    document.getElementById('submitForm').addEventListener('submit', handleSubmit);
+    document.getElementById('buyBtn').addEventListener('click', simulatePurchaseAndRemove);
+    document.getElementById('modalClose').addEventListener('click', closeIdeaModal);
+    document.getElementById('ideaModal').addEventListener('click', (e) => { if (e.target.id === 'ideaModal') closeIdeaModal(); });
+    document.getElementById('toAdmin').addEventListener('click', openAdmin);
+    document.getElementById('adminBack').addEventListener('click', closeAdmin);
+
+    // --- Boot ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+    ensureSeed();
+    renderIdeas();
+    initEasterEgg();
+  </script>
+</body>
+</html>
